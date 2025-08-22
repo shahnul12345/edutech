@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <style>
+        /* Footer and text styles */
+        .footer {
+            color: black;
+        }
+        .footer a {
+            color: black;
+        }
+
+        /* Contact form styles */
+        .contact-form {
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .contact-form h2 {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .btn-primary {
+            background-color: #25D366; /* WhatsApp green */
+            border-color: #25D366;
+            width: 100%;
+            display: inline-block;
+            text-align: center;
+            padding: 10px 15px;
+        }
+
+        .btn-primary:hover {
+            background-color: #128C7E;
+            border-color: #128C7E;
+        }
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: #4285f4;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Search icon created with CSS */
+        .search-btn::before {
+            content: "";
+            display: block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid white;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-30%, -30%);
+        }
+
+        .search-btn::after {
+            content: "";
+            display: block;
+            width: 6px;
+            height: 2px;
+            background-color: white;
+            position: absolute;
+            top: 60%;
+            left: 70%;
+            transform: rotate(45deg);
+        }
+
+        /* Hover and active states */
+        .search-btn:hover {
+            background-color: #3367d6;
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .search-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Container for centering */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="contact-form">
+            <h2>Contact Us</h2>
+            <form id="contactForm" action="/contact/" method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <input type="text" id="name" class="form-control" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" class="form-control" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" class="form-control" placeholder="Your Message" rows="5" required></textarea>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="window.location.href='https://wa.me/+917306019024?text=Hi'">
+    Send Message
+</button>
+            </form>
+        </div>
+    </div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const contactForm = document.getElementById('contactForm');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // You can add form validation here if needed
+            this.submit();
+        });
+    });
+</script>
+</body>
+</html>
+
+
