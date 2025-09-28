@@ -69,13 +69,11 @@ def product_list(request):
     return render(request, 'product_list.html', {'products': products})
 
 def searching(request):
-    prod = None
-    query = None
-    if 'q' in request.GET:
-        query = request.GET.get('q')
-        prod = Product.objects.all().filter(Q(name__contains=query) | Q(description__contains=query))
+    query = request.GET.get('q', '')
+    products = Product.objects.filter(Q(name__icontains=query) | Q(description__icontains=query))
+    return render(request, 'search.html', {'query': query, 'pr': products})
 
-    return render(request, 'search.html', {'qr': query, 'pr': prod})
+
 
 def contact_view(request):
     if request.method == 'POST':

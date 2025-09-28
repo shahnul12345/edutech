@@ -1,3 +1,4 @@
+from django.contrib.auth.models import User
 from django.db import models
 from django.db import models
 from django.db import models
@@ -9,13 +10,14 @@ class Cartlist(models.Model):
 # Create your models here.
     def __str__(self):
         return str(self.cart_id)
+
 class items(models.Model):
     prodt = models.ForeignKey(Product, on_delete=models.CASCADE)
+    quan = models.PositiveIntegerField(default=1)
     cart = models.ForeignKey(Cartlist, on_delete=models.CASCADE)
-    quan = models.IntegerField(default=1)
-
-
-    active=models.BooleanField(default=True)
+    active = models.BooleanField(default=True)
 
     def __str__(self):
         return f"{self.prodt} (Qty: {self.quan})"
+
+

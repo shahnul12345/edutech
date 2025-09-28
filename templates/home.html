@@ -1,359 +1,423 @@
 {% load static %}
-
+<!DOCTYPE html>
 <html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduTech</title>
 
-  <head>
+  <!-- ✅ Bootstrap (pick ONE version, here CDN for simplicity) -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
 
-    <meta charset="utf-8">
+  <!-- ✅ Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="TemplateMo">
-    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <title>EduTech</title>
+  <!-- ✅ Template CSS -->
+  <link rel="stylesheet" href="{% static 'assets/css/templatemo-edu-meeting.css' %}">
 
-    <!-- Bootstrap core CSS -->
-    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <!-- ✅ Your Custom CSS (last, overrides everything) -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
+  <!-- ✅ jQuery, Popper.js, Bootstrap JS -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
 
-    <!-- Additional CSS Files -->
-    <link rel="stylesheet" href="{% static 'assets/css/fontawesome.css' %}">
-    <link rel="stylesheet" href="{% static 'assets/css/templatemo-edu-meeting.css' %}">
-    <link rel="stylesheet" href="{% static 'assets/css/owl.css' %}">
-    <link rel="stylesheet" href="{% static 'assets/css/lightbox.css' %}">
+    /* Navbar */
+    .header-area {
+      background: rgba(0,0,0,0.6);
+      padding: 15px 0;
+      position: absolute;
+      width: 100%;
+      z-index: 1000;
+    }
+    .header-area .logo {
+      font-weight: 700;
+      font-size: 22px;
+      color: #fff;
+      text-decoration: none;
+    }
+    .header-area .nav a {
+      color: #fff;
+      margin-left: 15px;
+      transition: 0.3s;
+    }
+    .header-area .nav a:hover {
+      color: #ff9800;
+    }
 
+    /* Hero Section (Video Background) */
+    .bg-video-wrap {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      height: 100vh;
+    }
+    .bg-video-wrap video {
+      min-width: 100%;
+      min-height: 100%;
+      z-index: -1;
+      object-fit: cover;
+    }
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+    }
+    .hero-content {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: #fff;
+    }
+    .hero-content h1 {
+      font-size: 3rem;
+      font-weight: 700;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-top: 10px;
+      color: #fff;
+    }
 
-  <!-- Sub Header -->
-  <div class="sub-header">
+    /* Courses Section */
+    .our-courses {
+      background: #f9f9f9;
+      padding: 80px 0;
+    }
+    .our-courses h2 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: #1b1e21;
+    }
+    .our-courses p {
+      max-width: 650px;
+      margin: 0 auto 40px;
+      color: #fff;
+    }
+    .our-courses .card {
+      border-radius: 16px;
+      overflow: hidden;
+      border: none;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+    }
+    .our-courses .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+    }
+    .course-img {
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+    }
+    .course-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .course-img img:hover {
+      transform: scale(1.08);
+    }
+    .our-courses .card-body h5 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+    .our-courses .btn {
+      border-radius: 25px;
+      padding: 8px 20px;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+
+      color: #bbb;
+      padding: 20px 0;
+      color: #fff;
+    }
+    footer a {
+      color: black;
+      text-decoration: none;
+    }
+    .course-card {
+  border-radius: 1rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.course-img img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-top-left-radius: 1rem;
+  border-top-right-radius: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.course-img img:hover {
+  transform: scale(1.05);
+}
+
+/* Mobile adjustments */
+@media (max-width: 767px) {
+  .course-img img {
+    height: 180px;
+  }
+
+  .course-card {
+    margin-bottom: 1.5rem;
+    padding: 0.5rem;
+  }
+
+  .course-title {
+    font-size: 1.1rem;
+  }
+
+  .btn {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+  }
+}
+  </style>
+
+  <!-- Bootstrap from CDN or local (only one version needed, not both) -->
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+<!-- Template CSS -->
+<link rel="stylesheet" href="{% static 'assets/css/templatemo-edu-meeting.css' %}">
+
+<!-- Your custom CSS (last, so it wins) -->
+<link href="{% static 'css/style.css' %}" rel="stylesheet">
+
+</head>
+<body>
+
+  <!-- Header -->
+  <!-- Header / Navbar -->
+<!-- Navbar -->
+<header class="header-area">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
-      <div class="row">
-        <div class="col-lg-8 col-sm-8">
 
+      <!-- Brand -->
+      <a class="navbar-brand fw-bold" href="#">EDUTECH</a>
+
+      <!-- Mobile Toggle Button -->
+     <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#eduNavbar"
+        aria-controls="eduNavbar" aria-expanded="false" aria-label="Toggle navigation">
+  <span class="navbar-toggler-icon"></span>
+</button>
+
+      <!-- Navbar Links -->
+      <div class="collapse navbar-collapse" id="eduNavbar">
+        <ul class="navbar-nav ml-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'cartDetails' %}">
+              <i class="fa fa-shopping-cart"></i> ({{ itc }})
+            </a>
+          </li>
+    <li class="nav-item">
+    <a class="nav-link" href="{% url 'search' %}">
+        <i class="fa fa-search"></i>
+    </a>
+</li>
+
+
+          <li class="nav-item"><a class="nav-link" href="#">HOME</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'register' %}">REGISTER</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">LOGIN</a></li>
+          <li class="nav-item">
+    <a class="nav-link" href="{% url 'contact' %}">CONTACT
+        <i class="fa fa-phone"></i> <!-- phone icon -->
+    </a>
+</li>
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="bg-video-wrap">
+  <video autoplay loop muted playsinline>
+    <source src="{% static 'assets/images/course-video.mp4' %}" type="video/mp4">
+  </video>
+  <div class="overlay"></div>
+  <div class="hero-content">
+   <h1 class="display-5" style="color: #fff;">Welcome to EduTech</h1>
+
+    <p class="lead">Learn from industry experts & boost your career 🚀</p>
+    <a href="#courses" class="btn btn-warning btn-lg mt-3 text-white">Explore Courses</a>
+  </div>
+</section>
+
+<!-- Courses Section -->
+<section class="our-courses py-5" id="courses">
+  <div class="container text-center">
+    <h2 class="mb-3">🚀 Our Popular Courses</h2>
+    <p class="mb-5 text-muted">Learn from industry experts and boost your career with our top courses.</p>
+
+    <div class="row">
+      <!-- Course 1 -->
+      <div class="col-12 col-md-6 col-lg-4 d-flex">
+        <div class="card course-card w-100 shadow-sm">
+          <div class="course-img overflow-hidden">
+            <img src="{% static 'assets/images/course-01.jpg' %}" alt="Web Development">
+          </div>
+          <div class="card-body text-center">
+            <h5 class="course-title mb-2">Web Development Bootcamp</h5>
+            <p class="text-muted small">Master HTML, CSS, JavaScript, and frameworks.</p>
+            <a href="{% url 'product_list' %}" class="btn btn-primary mt-2">Enroll Now</a>
+          </div>
         </div>
-        <div class="col-lg-4 col-sm-4">
-          <div class="right-icons">
+      </div>
 
+      <!-- Course 2 -->
+      <div class="col-12 col-md-6 col-lg-4 d-flex">
+        <div class="card course-card w-100 shadow-sm">
+          <div class="course-img overflow-hidden">
+            <img src="{% static 'assets/images/course-02.jpg' %}" alt="Data Science">
+          </div>
+          <div class="card-body text-center">
+            <h5 class="course-title mb-2">Data Science with Python</h5>
+            <p class="text-muted small">Analyze, visualize, and apply machine learning.</p>
+            <a href="{% url 'product_list' %}" class="btn btn-success mt-2">Enroll Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course 3 -->
+      <div class="col-12 col-md-6 col-lg-4 d-flex">
+        <div class="card course-card w-100 shadow-sm">
+          <div class="course-img overflow-hidden">
+            <img src="{% static 'assets/images/course-03.jpg' %}" alt="Mobile Apps">
+          </div>
+          <div class="card-body text-center">
+            <h5 class="course-title mb-2">Mobile App Development</h5>
+            <p class="text-muted small">Build Android & iOS apps using Flutter & React Native.</p>
+            <a href="{% url 'product_list' %}" class="btn btn-warning text-white mt-2">Enroll Now</a>
           </div>
         </div>
       </div>
     </div>
   </div>
-
-  <!-- ***** Header Area Start ***** -->
- <header class="header-area header-sticky">
-      <div class="container">
-          <div class="row">
-              <div class="col-12">
-                  <nav class="main-nav">
-                      <!-- ***** Logo Start ***** -->
-                      <a href="index.html" class="logo">
-                          Edu Tech
-                      </a>
-                    <!-- ***** Logo End ***** -->
-                      <!-- ***** Menu Start ***** -->
-                      <ul class="nav">
-        <li>
-            <a href="{% url 'cartDetails' %}" class="nav-item nav-link">
-                <i class="fa fa-shopping-cart cart-icon"></i>
-                <span class="cart-count">{{ itc }}</span> <!-- Cart item count -->
-            </a>
-        </li>
-                    <a href="{% url 'search' %}" class="btn btn-primary" style="display: inline-block; padding: 10px 15px; border-radius: 4px; cursor: pointer; width: 100%; text-align: center;">SEARCH</a>
-                          <a href="#" class="btn btn-primary" style="display: inline-block; padding: 10px 15px; border-radius: 4px; cursor: pointer; width: 100%; text-align: center;">HOME</a>
-                          <a href="{% url 'register' %}" class="btn btn-primary" style="display: inline-block; padding: 10px 15px; border-radius: 4px; cursor: pointer; width: 100%; text-align: center;">REGISTER</a>
-                        <a href="{% url 'login' %}" class="btn btn-primary" style="display: inline-block; padding: 10px 15px; border-radius: 4px; cursor: pointer; width: 100%; text-align: center;">LOGIN</a>
-                        <a href="{% url 'contact' %}" class="btn btn-primary" style="display: inline-block; padding: 10px 15px; border-radius: 4px; cursor: pointer; width: 100%; text-align: center;">CONTACT</a>
-
-                          </ul>
-                      <a class='menu-trigger'>
-                          <span>Menu</span>
-                      </a>
-                      <!-- ***** Menu End ***** -->
-                  </nav>
-              </div>
-          </div>
-      </div>
-  </header>
-  <!-- ***** Header Area End ***** -->
-
-  <!-- ***** Main Banner Area Start ***** -->
-  <section class="section main-banner" id="top" data-section="section1">
-      <video autoplay muted loop id="bg-video">
-          <source src="{% static 'assets/images/course-video.mp4' %}" type="video/mp4" />
-      </video>
-
-    <div class="video-overlay header-text">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-12">
-                <div class="caption">
-                    <h6>Hello Students</h6>
-                    <h2>Welcome to Education</h2>
-                    <p>This is an online learning <a rel="nofollow" href="https://templatemo.com/page/1" target="_blank">Platform</a>. For Students<a rel="nofollow" href="https://www.pexels.com/@pressmaster" target="_blank">.</a>.</p>
-                    <div class="main-button-red">
-                        <div class="scroll-to-section"><a href="#contact">Join Us Now!</a></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-  </section>
-  <!-- ***** Main Banner Area End ***** -->
-
-  <section class="services">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-12">
-          <div class="owl-service-item owl-carousel">
-
-            <div class="item">
-              <div class="icon">
-                <img src="{% static 'assets/images/service-icon-01.png' %}" alt="">
-              </div>
-              <div class="down-content">
-                <h4>Best Education</h4>
-                <p>Suspendisse tempor mauris a sem elementum bibendum. Praesent facilisis massa non vestibulum.</p>
-              </div>
-            </div>
-
-            <div class="item">
-              <div class="icon">
-                <img src="{% static 'assets/images/service-icon-02.png' %}" alt="">
-              </div>
-              <div class="down-content">
-                <h4>Best Teachers</h4>
-                <p>Suspendisse tempor mauris a sem elementum bibendum. Praesent facilisis massa non vestibulum.</p>
-              </div>
-            </div>
-
-            <div class="item">
-              <div class="icon">
-                <img src="{% static 'assets/images/service-icon-03.png' %}" alt="">
-              </div>
-              <div class="down-content">
-                <h4>Best Students</h4>
-                <p>Suspendisse tempor mauris a sem elementum bibendum. Praesent facilisis massa non vestibulum.</p>
-              </div>
-            </div>
-
-            <div class="item">
-              <div class="icon">
-                <img src="{% static 'assets/images/service-icon-02.png' %}" alt="">
-              </div>
-              <div class="down-content">
-                <h4>Online Meeting</h4>
-                <p>Suspendisse tempor mauris a sem elementum bibendum. Praesent facilisis massa non vestibulum.</p>
-              </div>
-            </div>
-
-            <div class="item">
-              <div class="icon">
-                <img src="{% static 'assets/images/service-icon-03.png' %}" alt="">
-              </div>
-              <div class="down-content">
-                <h4>Best Networking</h4>
-                <p>Suspendisse tempor mauris a sem elementum bibendum. Praesent facilisis massa non vestibulum.</p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </div>
-
-<section class="our-courses" id="courses">
-    <div class="container mt-5">
-        <div class="section-heading text-center">
-            <h2>Our Popular Courses</h2>
-
-            <!-- Navigation Links -->
-
-
-           <div class="d-flex justify-content-center mb-4">
-    <div class="nav-links">
-        <a href="{% url 'product_list' %}" class="nav-item nav-link">All Courses</a>
-        <a href="{% url 'product_list' %}" class="btn btn-outline-primary mx-2">Web Development</a>
-        <a href="{% url 'product_list' %}" class="btn btn-outline-primary mx-2">Data Science</a>
-        <a href="{% url 'product_list' %}" class="btn btn-outline-primary mx-2">Mobile Apps</a>
-        <a href="{% url 'product_list' %}" class="btn btn-outline-primary mx-2">Design</a>
-    </div>
-</div>
+</section>
 
 <style>
-    .nav-links {
-        display: flex; /* Use flexbox for layout */
-        flex-wrap: wrap; /* Allow wrapping of buttons */
-        justify-content: center; /* Center the buttons */
-    }
-
-    .nav-links a {
-        text-decoration: none; /* Remove underline from links */
-        font-weight: 500; /* Medium font weight */
-        padding: 10px 20px; /* Padding for buttons */
-        border-radius: 5px; /* Rounded corners */
-        transition: background-color 0.3s, color 0.3s; /* Smooth transition for hover effects */
-    }
-
-    .nav-links a:hover {
-        background-color: #007bff; /* Change background on hover */
-        color: white; /* Change text color on hover */
-    }
-
-    .nav-links a.active {
-        background-color: #007bff; /* Active button background */
-        color: white; /* Active button text color */
-    }
-
-    .nav-links a:not(.active):hover {
-        border-color: #007bff; /* Change border color on hover for non-active buttons */
-    }
-
-      .cart-icon {
-    font-size: 25px; /* Icon size */
-    color: red; /* Icon color */
-    padding: 18px; /* Padding around the icon */
-    border-radius: 5%; /* Rounded corners */
-    cursor: pointer; /* Pointer cursor on hover */
-    transition: all 0.3s ease; /* Smooth transition for hover effects */
-    display: flex; /* Flexbox for alignment */
-    align-items: center; /* Center items vertically */
-    justify-content: center; /* Center items horizontally */
-    width: 60px; /* Fixed width */
-    height: 43px; /* Fixed height */
-    position: relative; /* Positioning context for child elements */
-    margin-right: 1px; /* Space to the right */
+/* Card Styling */
+.course-card {
+  border-radius: 1rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
 }
 
-.cart-count {
-    font-size: 16px; /* Base font size for count */
-    display: flex; /* Flexbox for alignment */
-    align-items: center; /* Center items vertically */
-    justify-content: center; /* Center items horizontally */
-    font-weight: bold; /* Bold text */
-    transition: all 0.3s ease; /* Smooth transition for hover effects */
-    position: absolute; /* Absolute positioning for badge */
-    top: 18px; /* Adjust vertical position */
-    right: 457px; /* Adjust horizontal position */
-    background: #ff4757; /* Background color for count badge */
-    color: white; /* Text color */
-    border-radius: 50%; /* Circular badge */
-    min-width: 25px; /* Minimum width */
-    height: 23px; /* Fixed height */
-    display: flex; /* Flexbox for centering */
-    align-items: center; /* Center items vertically */
-    justify-content: center; /* Center items horizontally */
+.course-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.course-img img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-top-left-radius: 1rem;
+  border-top-right-radius: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.course-img img:hover {
+  transform: scale(1.05);
+}
+
+.course-title {
+  font-weight: 600;
+  color: #fff;
 }
 
 
+
+
+/* Button spacing */
+.course-card .btn {
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 767px) {
+  .course-card {
+    margin-bottom: 1.5rem; /* Adds space between stacked cards */
+  }
+
+  .course-img img {
+    height: 180px;
+  }
+
+  .course-title {
+    font-size: 1.1rem;
+    color: white;
+  }
+}
+</style>
+
+
+<footer class="text-center">
+  <p>Copyright © 2025 EduTech. Designed by <a href="#">Shahnul Akthar</a></p>
+</footer>
+
+<style>
+footer {
+  text-align: center;
+  padding: 15px 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  background: #000;   /* optional: black background */
+  color: #fff;        /* footer text in white */
+}
+
+footer p {
+  margin: 0;
+  word-break: break-word; /* ensures text doesn’t overflow */
+}
+
+footer a {
+  color: #ff9800;      /* link in orange */
+  text-decoration: none;
+  font-weight: 600;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* Mobile adjustments */
+@media (max-width: 576px) {
+  footer p {
+    font-size: 0.8rem;  /* slightly smaller text */
+    line-height: 1.4;
+  }
+}
 </style>
 
 
 
 
-
-
-  <section class="contact-us" id="contact">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-9 align-self-center">
-          <div class="row">
-            <div class="col-lg-12">
-              <form id="contact" action="" method="post">
-                <div class="row">
-                  <div class="col-lg-12">
-
-        <div class="col-lg-3">
-          <div class="right-info">
-            <ul>
-              <li>
-                <h6>Phone Number</h6>
-                <span>+91 7306019024</span>
-              </li>
-              <li>
-                <h6>Email Address</h6>
-                <span>shahnulakthart@gmail.com</span>
-              </li>
-              <li>
-                <h6>Street Address</h6>
-                <span>MALAPPURAM,KERALA,INDIA</span>
-              </li>
-              <li>
-                <h6>Website URL</h6>
-                <span>avodha.com</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-     <p>C <div class="footer">
-    opyright © 2025 Edu Meeting Co., Ltd. All Rights Reserved.
-          <br>Design: <a href="#" target="_parent" title="free css templates">CREATED BY SHAHNUL AKTHAR</a></p>
-    </div>
-    </section>
-
-  <!-- Scripts -->
-  <!-- Bootstrap core JavaScript -->
-    <script src="{% static 'vendor/jquery/jquery.min.js' %}"></script>
-    <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
-
-    <script src="{% static 'assets/js/isotope.min.js' %}"></script>
-    <script src="{% static 'assets/js/owl-carousel.js' %}"></script>
-    <script src="{% static 'assets/js/lightbox.js' %}"></script>
-    <script src="{% static 'assets/js/tabs.js' %}"></script>
-    <script src="{% static 'assets/js/video.js' %}"></script>
-    <script src="{% static 'assets/js/slick-slider.js' %}"></script>
-    <script src="{% static 'assets/js/custom.js' %}"></script>
-    <script>
-        //according to loftblog tut
-        $('.nav li:first').addClass('active');
-
-        var showSection = function showSection(section, isAnimate) {
-          var
-          direction = section.replace(/#/, ''),
-          reqSection = $('.section').filter('[data-section="' + direction + '"]'),
-          reqSectionPos = reqSection.offset().top - 0;
-
-          if (isAnimate) {
-            $('body, html').animate({
-              scrollTop: reqSectionPos },
-            800);
-          } else {
-            $('body, html').scrollTop(reqSectionPos);
-          }
-
-        };
-
-        var checkSection = function checkSection() {
-          $('.section').each(function () {
-            var
-            $this = $(this),
-            topEdge = $this.offset().top - 80,
-            bottomEdge = topEdge + $this.height(),
-            wScroll = $(window).scrollTop();
-            if (topEdge < wScroll && bottomEdge > wScroll) {
-              var
-              currentId = $this.data('section'),
-              reqLink = $('a').filter('[href*=\\#' + currentId + ']');
-              reqLink.closest('li').addClass('active').
-              siblings().removeClass('active');
-            }
-          });
-        };
-
-        $('.main-menu, .responsive-menu, .scroll-to-section').on('click', 'a', function (e) {
-          e.preventDefault();
-          showSection($(this).attr('href'), true);
-        });
-
-        $(window).scroll(function () {
-          checkSection();
-        });
-    </script>
-   </head>
 
 </body>
 </html>

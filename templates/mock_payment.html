@@ -1,0 +1,169 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout</title>
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+<style>
+body {
+    background-color: #f6f7fb;
+    font-family: 'Segoe UI', sans-serif;
+}
+.card {
+    max-width: 500px;
+    margin: 50px auto;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+.card-header {
+    background: #4CAF50;
+    color: #fff;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 20px;
+}
+.card-body {
+    padding: 25px;
+}
+.order-summary {
+    margin-bottom: 25px;
+}
+.order-summary h5 {
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+.list-group-item {
+    border: none;
+    padding-left: 0;
+    padding-right: 0;
+}
+.payment-option {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+.payment-option:hover {
+    border-color: #4CAF50;
+    background-color: #f0fff4;
+}
+.payment-option input {
+    margin-right: 15px;
+    transform: scale(1.2);
+}
+#upi-qr {
+    display: none;
+    text-align: center;
+    margin-top: 20px;
+    animation: fadeIn 0.5s ease-in;
+}
+#upi-qr img {
+    max-width: 180px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+.btn-pay {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+.btn-pay:hover {
+    transform: scale(1.02);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+@keyframes fadeIn {
+    0% {opacity: 0; transform: translateY(-10px);}
+    100% {opacity: 1; transform: translateY(0);}
+}
+@media (max-width: 576px) {
+    .card { margin: 20px; }
+    .btn-pay { font-size: 1rem; padding: 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <div class="card-header">Secure Checkout</div>
+    <div class="card-body">
+
+        <!-- Cart Summary -->
+        <div class="order-summary">
+            <h5>Order Summary</h5>
+            {% if ci %}
+            <ul class="list-group mb-3">
+                {% for i in ci %}
+                <li class="list-group-item d-flex justify-content-between">
+                    {{ i.prodt.name }} (x{{ i.quan }})
+                    <span>₹{{ i.prodt.price|floatformat:2 }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+            <div class="d-flex justify-content-between">
+                <strong>Total Items:</strong> <span>{{ cn }}</span>
+            </div>
+            <div class="d-flex justify-content-between mb-3">
+                <strong>Total Price:</strong> <span>₹{{ t|floatformat:2 }}</span>
+            </div>
+            {% else %}
+            <p class="text-danger">Your cart is empty.</p>
+            {% endif %}
+        </div>
+
+        <!-- Payment Options -->
+        <h5 class="mb-3">Select Payment Method</h5>
+        <form method="POST" action="{% url 'mock_process_payment' %}">
+            {% csrf_token %}
+            <input type="hidden" name="total_price" value="{{ t }}">
+
+            <!-- Card Payment -->
+            <div class="payment-option">
+                <input type="radio" name="payment_method" value="card" required onclick="hideQR()">
+                Credit / Debit Card
+            </div>
+
+            <!-- UPI Payment -->
+            <div class="payment-option">
+                <input type="radio" name="payment_method" value="upi" onclick="showQR()">
+                UPI Payment
+            </div>
+
+            <!-- UPI QR Code -->
+            <div id="upi-qr">
+                <p class="mb-2">Scan QR to pay</p>
+                <img src="{% static 'assets/images/upi-qr.jpg' %}" alt="UPI QR Code">
+                <input type="number" step="0.01" name="paid_amount" placeholder="Enter paid amount" class="form-control mt-2">
+            </div>
+
+            <!-- COD Payment -->
+            <div class="payment-option">
+                <input type="radio" name="payment_method" value="cod" onclick="hideQR()">
+                Cash on Delivery
+            </div>
+
+            <button type="submit" class="btn btn-success btn-pay mt-3">Pay Now</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function showQR() {
+    document.getElementById('upi-qr').style.display = 'block';
+}
+function hideQR() {
+    document.getElementById('upi-qr').style.display = 'none';
+}
+</script>
+
+</body>
+</html>

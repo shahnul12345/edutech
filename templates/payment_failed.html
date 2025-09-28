@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Failed</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8d7da;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+            padding: 10px;
+        }
+
+        /* Zoom animation */
+        @keyframes zoomCard {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+
+        .card {
+            max-width: 550px;
+            width: 100%;
+            padding: 40px;
+            border-radius: 1rem;
+            background-color: #fff5f5;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            animation: zoomCard 0.6s ease forwards;
+        }
+
+        .card h2 {
+            color: #721c24;
+            margin-bottom: 25px;
+            font-size: 2rem;
+        }
+
+        .card p {
+            color: #721c24;
+            font-size: 1.25rem;
+            margin-bottom: 35px;
+            line-height: 1.5;
+        }
+
+        .btn-home {
+            background-color: #721c24;
+            color: #fff;
+            padding: 14px 25px;
+            font-size: 1.1rem;
+            border-radius: 0.6rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-home:hover {
+            background-color: #a71d2a;
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 576px) {
+            .card {
+                padding: 25px;
+            }
+            .card h2 {
+                font-size: 1.7rem;
+            }
+            .card p {
+                font-size: 1.1rem;
+            }
+            .btn-home {
+                font-size: 1rem;
+                padding: 12px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Payment Failed!</h2>
+        <p>The amount paid is insufficient.<br>Total amount due: ₹{{ total|floatformat:2 }}</p>
+        <a href="{% url 'mock_payment_page' %}" class="btn-home">Try Again</a>
+    </div>
+</body>
+</html>

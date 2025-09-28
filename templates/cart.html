@@ -7,170 +7,125 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
     <style>
-        body {
-            background: #f8f9fa; /* Light background for better contrast */
-            min-height: 100vh;
-            display: flex;
-            font-family: 'Arial', sans-serif;
-            font-size: 1rem;
-            font-weight: normal;
+        body { background: #f5f5f5; font-family: 'Arial', sans-serif; color: #333; }
+        .cart-container { max-width: 1200px; margin: 3rem auto; }
+        .cart-card { display: flex; flex-direction: column; flex-md-direction: row; background: #fff; border-radius: 1rem; box-shadow: 0 8px 25px rgba(0,0,0,0.2); overflow: hidden; }
+        .cart-items { flex: 2; padding: 2rem; }
+        .cart-title { font-size: 1.8rem; font-weight: bold; margin-bottom: 2rem; }
+        .cart-item { display: flex; flex-wrap: wrap; align-items: center; border-bottom: 1px solid #e0e0e0; padding: 1rem 0; }
+        .cart-item img { width: 80px; height: 80px; object-fit: cover; border-radius: 0.5rem; }
+        .cart-item h6 { font-weight: 600; font-size: 1.2rem; margin-bottom: 0.2rem; }
+        .cart-item small { color: #888; font-size: 0.9rem; }
+        .quantity-container { display: flex; align-items: center; }
+        .quantity-container a { width: 32px; height: 32px; display: flex; justify-content: center; align-items: center; border-radius: 4px; border: 1px solid #ccc; margin: 0 5px; font-weight: bold; font-size: 1rem; }
+        .quantity-container a:hover { background-color: #007bff; color: #fff; }
+        .price-remove { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .price-remove .price { font-weight: bold; font-size: 1rem; }
+        .price-remove .remove { font-size: 0.9rem; padding: 0.3rem 0.5rem; border-radius: 4px; border: 1px solid #dc3545; color: #dc3545; text-decoration: none; transition: all 0.2s ease; }
+        .price-remove .remove:hover { background-color: #dc3545; color: #fff; }
+        .product-details { display: flex; flex-direction: column; justify-content: center; min-height: 80px; } /* Ensures alignment on desktop */
+
+        .summary { flex: 1; background: #f8f9fa; padding: 2rem; border-left: 1px solid #e0e0e0; border-radius: 0 1rem 1rem 0; }
+        .summary h5 { font-weight: bold; font-size: 1.5rem; margin-bottom: 1.5rem; }
+        .summary select { width: 100%; padding: 0.8rem; margin-bottom: 1.5rem; border-radius: 0.5rem; border: 1px solid #ccc; font-size: 1rem; }
+        .summary .total-row { display: flex; justify-content: space-between; font-weight: bold; font-size: 1.2rem; margin-top: 1rem; }
+        .checkout-btn { width: 100%; padding: 1rem; font-weight: bold; border-radius: 0.5rem; background-color: #007bff; color: #fff; border: none; transition: all 0.2s ease; }
+        .checkout-btn:hover { background-color: #0056b3; }
+        .checkout-btn:disabled { background-color: #6c757d !important; cursor: not-allowed; opacity: 0.7; }
+
+        @media(max-width: 767px){
+            .cart-card { flex-direction: column; }
+            .summary { border-left: none; border-top: 1px solid #e0e0e0; border-radius: 0; margin-top: 1.5rem; }
+            .cart-item { flex-direction: column; align-items: stretch; }
+            .price-remove { justify-content: space-between; margin-top: 0.5rem; }
         }
-        .title {
-            margin-bottom: 5vh;
-        }
-        .card {
-            margin: auto;
-            max-width: 950px;
-            width: 90%;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.19);
-            border-radius: 1rem;
-            border: transparent;
-        }
-        .cart {
-            background-color: #fff;
-            padding: 4vh 5vh;
-            border-bottom-left-radius: 1rem;
-            border-top-left-radius: 1rem;
-        }
-        .summary {
-            background-color: #e9ecef; /* Light gray for summary */
-            border-top-right-radius: 1rem;
-            border-bottom-right-radius: 1rem;
-            padding: 4vh;
-            color: rgb(65, 65, 65);
-        }
-        .summary .col-2, .summary .col-10 {
-            padding: 0;
-        }
-        .row {
-            margin: 0;
-        }
-        .title b {
-            font-size: 1.5rem;
-        }
-        .main {
-            margin: 0;
-            padding: 2vh 0;
-            width: 100%;
-        }
-        .col-2, .col {
-            padding: 0 1vh;
-        }
-        a {
-            padding: 0 1vh;
-        }
-        img {
-            width: 3.5rem;
-            border-radius: 0.5rem; /* Rounded image corners */
-        }
-        .btn {
-            background-color: #007bff; /* Bootstrap primary color */
-            border-color: #007bff;
-            color: white;
-            width: 100%;
-            font-size: 1rem;
-            margin-top: 4vh;
-            padding: 1vh;
-            border-radius: 0.5rem; /* Rounded button corners */
-        }
-        .btn:hover {
-            background-color: #0056b3; /* Darker shade on hover */
-        }
-        .summary h5 {
-            font-weight: bold;
-        }
-        .summary .row {
-            margin-top: 1rem;
-        }
-        .close {
-            margin-left: auto;
-            font-size: 0.7rem;
-        }
-        hr {
-            margin-top: 1.25rem;
-        }
-        select, input {
-            border: 1px solid rgba(0, 0, 0, 0.137);
-            padding: 1.5vh 1vh;
-            margin-bottom: 4vh;
-            outline: none;
-            width: 100%;
-            background-color: rgb(247, 247, 247);
-        }
-        /* Responsive adjustments */
-        @media(max-width: 767px) {
-            .card {
-                margin: 3vh auto;
-            }
-            .cart {
-                padding: 4vh;
-                border-bottom-left-radius: unset;
-                border-top-right-radius: 1rem;
-            }
-            .summary {
-                border-top-right-radius: unset;
-                border-bottom-left-radius: 1rem;
-            }
+
+        @media(min-width: 768px){
+            .quantity-container { justify-content: center; margin-left: auto; margin-right: auto; width: fit-content; }
+            .price-remove { justify-content: flex-end; }
+            .product-details { align-items: flex-start; }
         }
     </style>
 </head>
-<body>
 
-<div class="container py-5">
-    <div class="card">
-        <div class="row">
-            <div class="col-md-8 cart">
-                <div class="title mb-4">
-                    <h4><b>Shopping Cart</b></h4>
-                </div>
-                {% if ci %}
-                    {% for i in ci %}
-                    <div class="row border-top border-bottom py-3">
-                        <div class="col-2"><img class="img-fluid" src="{{ i.prodt.image.url }}" alt="{{ i.prodt.name }}"></div>
-                        <div class="col">
-                            <div class="row text-muted">ID: {{ i.prodt.id }}</div>
-                            <div class="row">{{ i.prodt.name }}</div>
-                        </div>
-                        <div class="col text-center">
-                            <a href="{% url 'cart_decrement' i.prodt.id %}"><i class="fa fa-minus" style="font-size:10px"></i></a>
-                            <span class="border px-2">{{ i.quan }}</span>
-                            <a href="{% url 'addcart' i.prodt.id %}"><i class="fa fa-plus" style="font-size:10px"></i></a>
-                        </div>
-                        <div class="col text-right">₹{{ i.prodt.price }}
-                            <a href="{% url 'remove' i.prodt.id %}" class="text-danger">X</a>
+<body>
+<div class="container cart-container">
+    <div class="cart-card">
+        <!-- Cart Items -->
+        <div class="cart-items">
+            <div class="cart-title">Shopping Cart</div>
+            {% if ci %}
+                {% for i in ci %}
+                <div class="cart-item row align-items-center">
+                    <!-- Image Column -->
+                    <div class="col-12 col-sm-2 mb-2 mb-sm-0">
+                        <img src="{{ i.prodt.image.url }}" alt="{{ i.prodt.name }}" class="img-fluid">
+                    </div>
+
+                    <!-- Product Details Column (Name, ID, Quantity) -->
+                    <div class="col-12 col-sm-5 product-details">
+                        <h6>{{ i.prodt.name }}</h6>
+                        <small>ID: {{ i.prodt.id }}</small>
+                        <div class="quantity-container mt-2 mt-sm-0">
+                            <a href="{% url 'cart_decrement' i.prodt.id %}">-</a>
+                            <span>{{ i.quan }}</span>
+                            <a href="{% url 'addcart' i.prodt.id %}">+</a>
                         </div>
                     </div>
-                    {% endfor %}
-                {% else %}
-                    <p>Your cart is empty.</p>
-                {% endif %}
-            </div>
 
-            <!-- Summary Section -->
-            <div class="col-md-4 summary">
-                <h5><b>Summary</b></h5>
-                <hr>
-                <div class="row">
-                    <div class="col">ITEMS {{ cn }}</div>
-                    <div class="col text-right">₹{{ t }}</div>
+                    <!-- Price and Remove Column (Hidden on Mobile, Full Width Below) -->
+                    <div class="col-12 col-sm-5 d-none d-sm-block">
+                        <div class="price-remove">
+                            <span class="price">₹{{ i.prodt.price }}</span>
+                            <a href="{% url 'remove' i.prodt.id %}" class="remove">
+                                <i class="fa fa-trash"></i> Remove
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Mobile-Only Price and Remove (Stacks Below on XS) -->
+                    <div class="col-12 d-block d-sm-none mt-2">
+                        <div class="price-remove">
+                            <span class="price">₹{{ i.prodt.price }}</span>
+                            <a href="{% url 'remove' i.prodt.id %}" class="remove">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <form>
-                    <p>SHIPPING</p>
-                    <select>
-                        <option class="text-muted">Standard Delivery - ₹50.00</option>
-                    </select>
-                </form>
-                <div class="row border-top py-3">
-                    <div class="col">TOTAL PRICE</div>
-                    <div class="col text-right">₹{{ t|add:"50" }}</div>
-                </div>
-                <button class="btn btn-dark btn-block">CHECKOUT</button>
+                {% endfor %}
+            {% else %}
+                <p>Your cart is empty.</p>
+            {% endif %}
+        </div>
+
+        <!-- Summary Section -->
+        <div class="summary">
+            <h5>Summary</h5>
+            <div class="row mb-2">
+                <div class="col">ITEMS {{ cn }}</div>
+                <div class="col text-right">₹{{ t }}</div>
             </div>
+            <p>SHIPPING</p>
+            <select>
+                <option>Standard Delivery - ₹50.00</option>
+            </select>
+            <div class="total-row">
+                <span>TOTAL PRICE</span>
+                <span>₹{{ t|add:"50" }}</span>
+            </div>
+            <button class="checkout-btn mt-3"
+                {% if not ci %} disabled {% else %} onclick="window.location.href='{% url 'mock_payment_page' %}'" {% endif %}>
+                CHECKOUT
+            </button>
         </div>
     </div>
 </div>
-
 </body>
 </html>
 {% endblock %}
+
+
+

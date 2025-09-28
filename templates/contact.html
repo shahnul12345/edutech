@@ -4,140 +4,238 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <style>
-        /* Footer and text styles */
-        .footer {
-            color: black;
-        }
-        .footer a {
-            color: black;
-        }
-
-        /* Contact form styles */
-        .contact-form {
-            width: 100%;
-            max-width: 600px;
-            padding: 20px;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-
-        .contact-form h2 {
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        .form-group {
-            margin-bottom: 15px;
-        }
-
-        .btn-primary {
-            background-color: #25D366; /* WhatsApp green */
-            border-color: #25D366;
-            width: 100%;
-            display: inline-block;
-            text-align: center;
-            padding: 10px 15px;
-        }
-
-        .btn-primary:hover {
-            background-color: #128C7E;
-            border-color: #128C7E;
-        }
-            display: inline-block;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background-color: #4285f4;
-            border: none;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-        }
-
-        /* Search icon created with CSS */
-        .search-btn::before {
-            content: "";
-            display: block;
-            width: 14px;
-            height: 14px;
-            border: 2px solid white;
-            border-radius: 50%;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-30%, -30%);
-        }
-
-        .search-btn::after {
-            content: "";
-            display: block;
-            width: 6px;
-            height: 2px;
-            background-color: white;
-            position: absolute;
-            top: 60%;
-            left: 70%;
-            transform: rotate(45deg);
-        }
-
-        /* Hover and active states */
-        .search-btn:hover {
-            background-color: #3367d6;
-            transform: scale(1.05);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-        }
-
-        .search-btn:active {
-            transform: scale(0.95);
-        }
-
-        /* Container for centering */
-        .container {
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
             display: flex;
-            justify-content: center;
             align-items: center;
-            height: 100vh;
-            background-color: #f5f5f5;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+        }
+        .contact-container {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .contact-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #25D366, #128C7E);
+        }
+        .contact-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        .contact-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+        .contact-header i {
+            font-size: 3.5rem;
+            color: #25D366;
+            margin-bottom: 1rem;
+        }
+        .contact-header h2 {
+            font-weight: 600;
+            font-size: 2rem;
+            margin: 0;
+            color: #333;
+        }
+        .whatsapp-info {
+            background: #e8f5e8;
+            border: 1px solid #25D366;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .whatsapp-info i {
+            font-size: 2rem;
+            color: #25D366;
+            margin-bottom: 0.5rem;
+        }
+        .whatsapp-info p {
+            margin: 0;
+            color: #333;
+            font-weight: 500;
+        }
+        .whatsapp-info a {
+            color: #25D366;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .whatsapp-info a:hover {
+            text-decoration: underline;
+        }
+        .form-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            position: absolute;
+            top: 12px;
+            left: 15px;
+            color: #666;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 0 5px;
+            border-radius: 4px;
+        }
+        .form-group input:focus + label,
+        .form-group input:valid + label,
+        .form-group textarea:focus + label,
+        .form-group textarea:valid + label {
+            top: -10px;
+            left: 10px;
+            font-size: 0.85rem;
+            color: #25D366;
+            font-weight: 500;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 15px 15px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+            resize: vertical;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #25D366;
+            box-shadow: 0 0 0 0.2rem rgba(37, 211, 102, 0.25);
+            background: white;
+        }
+        .btn-whatsapp {
+            width: 100%;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            border: none;
+            color: white;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+        .error-text {
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+            color: #dc3545;
+        }
+        @media (max-width: 576px) {
+            .contact-container {
+                margin: 20px;
+                padding: 2rem;
+                border-radius: 15px;
+        }
+            .contact-header h2 {
+                font-size: 1.6rem;
+            }
+            .contact-header i {
+                font-size: 2.5rem;
+            }
+            .whatsapp-info {
+                padding: 1rem;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="contact-form">
+    <div class="contact-container">
+        <div class="contact-header">
+            <i class="fab fa-whatsapp"></i>
             <h2>Contact Us</h2>
-            <form id="contactForm" action="/contact/" method="post">
-                {% csrf_token %}
-                <div class="form-group">
-                    <input type="text" id="name" class="form-control" placeholder="Your Name" required>
-                </div>
-                <div class="form-group">
-                    <input type="email" id="email" class="form-control" placeholder="Your Email" required>
-                </div>
-                <div class="form-group">
-                    <textarea id="message" class="form-control" placeholder="Your Message" rows="5" required></textarea>
-                </div>
-                <button type="button" class="btn btn-primary" onclick="window.location.href='https://wa.me/+917306019024?text=Hi'">
-    Send Message
-</button>
-            </form>
         </div>
+
+        <div class="whatsapp-info">
+            <i class="fab fa-whatsapp"></i>
+            <p>Reach us instantly on WhatsApp!<br>
+            <a href="https://wa.me/+917306019024" target="_blank">Chat with +91 73060 19024</a></p>
+        </div>
+
+        <form id="contactForm">
+            {% csrf_token %}
+            <div class="form-group">
+                <input type="text" id="name" class="form-control" placeholder=" " required />
+                <label for="name">Your Name</label>
+            </div>
+            <div class="form-group">
+                <input type="email" id="email" class="form-control" placeholder=" " required />
+                <label for="email">Your Email</label>
+            </div>
+            <div class="form-group">
+                <textarea id="message" class="form-control" placeholder=" " rows="5" required></textarea>
+                <label for="message">Your Message</label>
+            </div>
+            <button type="submit" class="btn btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> Send Message via WhatsApp
+            </button>
+        </form>
     </div>
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const contactForm = document.getElementById('contactForm');
 
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault();
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contactForm');
+            const phoneNumber = '+917306019024';
 
-            // You can add form validation here if needed
-            this.submit();
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Basic validation
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                if (!name || !email || !message) {
+                    alert('Please fill in all fields.');
+                    return;
+                }
+
+                // Prefill WhatsApp message with form data
+                const whatsappMessage = `Hi! My name is ${name}, email: ${email}. Message: ${message}`;
+                const encodedMessage = encodeURIComponent(whatsappMessage);
+                const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+
+                // Open WhatsApp
+                window.open(whatsappUrl, '_blank');
+            });
         });
-    });
-</script>
+    </script>
 </body>
 </html>
-
-
